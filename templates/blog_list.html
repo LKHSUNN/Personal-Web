@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Blog{% endblock %}
+
+{% block content %}
+<section class="card blog-page">
+    <div class="blog-header">
+        <h1>博客列表</h1>
+        <p class="meta">记录学习、项目和成长心得</p>
+    </div>
+
+    {% if blogs %}
+        <ul class="blog-list">
+            {% for blog in blogs %}
+                <li class="blog-list-item">
+                    <a href="{% url 'blog_detail' blog.id %}" class="blog-link">{{ blog.title }}</a>
+                    <span class="blog-time">{{ blog.created_time|date:'Y-m-d H:i' }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="meta">暂无博客内容，请在后台 /admin/ 中添加 Blog 数据。</p>
+    {% endif %}
+</section>
+{% endblock %}

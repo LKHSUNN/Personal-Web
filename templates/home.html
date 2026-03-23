@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="card profile-page">
+    <div class="profile-header">
+        <h1 class="profile-title">个人主页</h1>
+        <p class="profile-subtitle">欢迎来到我的学习成长空间</p>
+    </div>
+
+    {% if profile %}
+        <div class="section-box profile-main-box">
+            <div class="avatar-wrap large">
+                {% if profile.avatar %}
+                    <img src="{{ profile.avatar.url }}" alt="头像" class="avatar" />
+                {% else %}
+                    <div class="meta">暂无头像</div>
+                {% endif %}
+            </div>
+            <div class="basic-text">
+                <p><span class="field-name">姓名</span><span class="field-value">{{ profile.name }}</span></p>
+                <p><span class="field-name">专业</span><span class="field-value">{{ profile.major }}</span></p>
+            </div>
+        </div>
+
+        <div class="section-box">
+            <h2>个人简介</h2>
+            <p class="section-text">{{ profile.intro }}</p>
+        </div>
+
+        <div class="section-box">
+            <h2>主修课程与技能清单</h2>
+            <h3 class="sub-title">主修课程</h3>
+            {% if major_courses %}
+                <ul class="tag-list">
+                    {% for course in major_courses %}
+                        <li>{{ course }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="meta">暂无主修课程</p>
+            {% endif %}
+
+            <h3 class="sub-title">技能清单</h3>
+            {% if skills %}
+                <ul class="tag-list">
+                    {% for skill in skills %}
+                        <li>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="meta">暂无技能清单</p>
+            {% endif %}
+        </div>
+    {% else %}
+        <p class="meta">暂无个人资料，请在后台 /admin/ 中添加 Profile 数据。</p>
+    {% endif %}
+</section>
+{% endblock %}

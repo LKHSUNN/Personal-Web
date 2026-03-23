@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}注册{% endblock %}
+
+{% block content %}
+<section class="card auth-card">
+    <h1>用户注册</h1>
+    <form method="post" class="form-grid">
+        {% csrf_token %}
+
+        {% if form.errors %}
+            <div class="error-box">请检查输入内容，尤其是两次密码是否一致。</div>
+        {% endif %}
+
+        <label for="id_username">用户名</label>
+        {{ form.username }}
+
+        <label for="id_password1">密码</label>
+        {{ form.password1 }}
+
+        <label for="id_password2">确认密码</label>
+        {{ form.password2 }}
+
+        <button type="submit">注册并登录</button>
+        <a href="{% url 'login' %}" class="secondary-btn">返回登录</a>
+    </form>
+</section>
+{% endblock %}
